@@ -38,6 +38,18 @@ Pod的资源需求可以在VNFD、TOSCA模板中找到，也可以在后台执�
 
 ## 1.2 检查节点是否为Unreachable/NotReady状态。
 
-1.2.1 Unreachable 和 NotReady
-
 节点网络不可达时，k8s会给节点打上 node.kubernetes.io/unreachable 污点。若节点长时间不上报状态，k8s还将给节点打上 node.kubernetes.io/notready 污点。k8s调度pod时会排除带有这两个污点的节点。
+
+定位时可以登录PaaS后台，执行 kubectl get node -o wide | grep NotReady 命令查看是否有节点NotReady状态。
+
+也可以通过执行ping命令检查网络是否连通。
+
+## 1.3 节点亲和性/节点选择运算符
+
+在模板中定义 nodeSelector 或者 nodeAffinity 属性来实现精准调度Pod到期望的主机池，其形式为 key=value，若一个节点对于Pod是可调度的，则其需要同时拥有所有 nodeSelector 及 nodeAffinity 中定义的标签。可通过 kubectl describe 查看Pod调度失败的描述，若包含 X nodes didn't match Pod's node affinity/selector 描述，则表示当前集群中存在X个不满足Pod模板中定义的NodeAffinity(节点亲和性)、NodeSelector(节点选择算符)的节点。
+
+K8s在调度过程中将主机划分成做个主机组，每个主机组负责相对独立的业务，因此同一业务的Pod应该被调度到同一主机组中。K8s通过节点选择运算符来支持将主机划分成多个主机组，节点选择算符中定义的实际上就是节点的标签，给节点打上不同的标签，实际上就是将其划分到不同的主机组当中。
+
+X nodes didn't match Pod's node selector 报错，一般是因为节点数量不够导致的。
+
+定位中，首先用kubectl describe pod查看Pod定义的NodeSelector，然后用kubectl get pod查看满足NodeSelector的节点，调度失败一般是因为Pod过多或者节点数量过少，

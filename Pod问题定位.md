@@ -48,8 +48,16 @@ Pod的资源需求可以在VNFD、TOSCA模板中找到，也可以在后台执�
 
 在模板中定义 nodeSelector 或者 nodeAffinity 属性来实现精准调度Pod到期望的主机池，其形式为 key=value，若一个节点对于Pod是可调度的，则其需要同时拥有所有 nodeSelector 及 nodeAffinity 中定义的标签。可通过 kubectl describe 查看Pod调度失败的描述，若包含 X nodes didn't match Pod's node affinity/selector 描述，则表示当前集群中存在X个不满足Pod模板中定义的NodeAffinity(节点亲和性)、NodeSelector(节点选择算符)的节点。
 
+### 1.3.1 X nodes didn't match Pod's node selector
+
 K8s在调度过程中将主机划分成做个主机组，每个主机组负责相对独立的业务，因此同一业务的Pod应该被调度到同一主机组中。K8s通过节点选择运算符来支持将主机划分成多个主机组，节点选择算符中定义的实际上就是节点的标签，给节点打上不同的标签，实际上就是将其划分到不同的主机组当中。
 
-X nodes didn't match Pod's node selector 报错，一般是因为节点数量不够导致的。
+X nodes didn't match Pod's node selector 报错，一般是因为节点数量不够导致的。即Pod过多或者节点数量过少。
 
-定位中，首先用kubectl describe pod查看Pod定义的NodeSelector，然后用kubectl get pod查看满足NodeSelector的节点，调度失败一般是因为Pod过多或者节点数量过少，
+定位中，首先用kubectl describe pod查看Pod定义的NodeSelector，然后用kubectl get pod查看满足NodeSelector的节点，判断调度失败到底是因为Pod过多还是节点数量过少。
+
+若节点数量少于Pod的实例数量，则可能是部署模板(VNFD、TOSCA)中的节点标签配置问题或虚拟机纳管失败导致的，或存在NotReady节点导致实际可用节点数量小于Pod实例数量。
+
+### 1.3.2 X nodes didn't match Pod's node affinity
+
+X nodes didn't match Pod's node affinity 报错，一般是因为

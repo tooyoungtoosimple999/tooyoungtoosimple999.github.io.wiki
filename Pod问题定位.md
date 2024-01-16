@@ -37,3 +37,7 @@ Pod的资源需求可以在VNFD、TOSCA模板中找到，也可以在后台执�
 结果中包含了总可分配资源Allocatable和当前已分配资源 Allocated，allocatable-allocated 即为当前可分配的资源。即可计算出当前可分配资源是否充足。
 
 ## 1.2 检查节点是否为Unreachable/NotReady状态。
+
+1.2.1 Unreachable 和 NotReady
+
+节点网络不可达时，k8s会给节点打上 node.kubernetes.io/unreachable 污点。若节点长时间不上报状态，k8s还将给节点打上 node.kubernetes.io/notready 污点。k8s调度pod时会排除带有这两个污点的节点。

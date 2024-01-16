@@ -6,6 +6,7 @@
 
 Pending、CrashLoopBackOff、ContainerCreating、Terminating、Evicted、ContainerStatusUnknown.
 
+
 # 1. Pending
 
 Pod处于 Pending 状态标识当前集群中无满足其资源需求的节点，导致Pod无法被调度。
@@ -80,11 +81,13 @@ Pod被创建后，需要调度到某一节点上才能运行，对于1个Pod，�
 
 在定位时，执行 kubectl describe pod -n ${NAMESPACE} ${POD_NAME} | grep FailedScheduling 命令，检查返回结果中的失败提示信息。对照1.1-1.3中的相关描述进行定位。
 
+
 # 2.CrashLoopBackOff
 
 Pod处于CrashLoopBackOff状态，表示Pod中存在无法启动的容器。
 
 容器无法启动有可能是因为容器中进程状态异常或容器配置问题。首先检查问题Pod是Paas管理面的Pod，还是业务Pod。若是Paas管理面的Pod，则联系paas对应服务同事排查原因，若是业务Pod，检查Pod中问题容器，并联系相关业务接口人定位问题。
+
 
 # 3.ContainerCreating
 
@@ -97,6 +100,7 @@ Pod处于ContainerCreating状态，表示Pod已经被调度到某一节点上，
 若显示日志中包含FailedMount，则为卷挂载失败，需要找容器存储接口人继续定位。
 
 若两个提示信息均不存在，则需要联系K8s应用管理接口人继续定位。
+
 
 # 4.Terminating
 
@@ -118,11 +122,13 @@ Pod处于Terminating，表示Pod已经进入被删除后的清理阶段，清理
 
 docker不正常则找Paas相关接口人继续定位，docker正常则查看kubelet日志继续定位。日志位置在 /var/paas/sys/log/kubernetes/kubelet.log，检查其中是否有明显Err或者Failed错误，联系相关接口人进行定位。
 
+
 # 5.Evicted
 
 Pod处于Evicted状态，表示该Pod被驱逐，此时Pod实际已退出运行，仅在集群中保留了该Pod。Pod被驱逐后，K8s会创建新Pod替代被驱逐的Pod来提供业务，因此发生Pod被驱逐并不会影响实际业务。K8s有垃圾回收机制来回收被驱逐的Pod。
 
 可以通过 kubectl get pod -n -o yaml ${NAMESPACE} ${POD_NAME} | grep Evicted 来查看Pod被驱逐的原因。
+
 
 # 6.ContainerStatusUnknown
 

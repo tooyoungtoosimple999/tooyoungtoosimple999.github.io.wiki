@@ -18,4 +18,20 @@ Pod Pending在K8s中表示该Pod已经被K8s接受，但尚未被调度到具体
 
 1.1.1 Pod的资源需求可以在VNFD、TOSCA模板中找到，也可以在后台执行 describe | grep -i -A 10 requests 命令查询到。
 
-1.1.2 执行 
+常见的pod基础资源一般包括cpu、memory、hugepages等。
+
+1.1.2 获取节点选择算符。
+
+执行 kubectl describe pod -n ${NAMESPACE} ${POD_NAME} | grep -i -A 5 node-selectors：
+
+1.1.3 根据1.1.2中得到的节点选择算符查找备选调度节点
+
+执行 kubectl get node -l ${KEY_0}=${VALUE_0},${KEY_1}=${VALUE_1}, 命令的输出结果就是pod的备选调度节点。
+
+1.1.4 分析备选节点的可分配资源
+
+执行 kubectl describe node ${NODE_NAME} | grep -iE -A 20 "allocatable: | allocated"
+
+结果中包含了总可分配资源Allocatable和当前已分配资源 Allocated，allocatable-allocated 即为当前可分配的资源。即可计算出当前可分配资源是否充足。
+
+### 1.2 检查节点是否为Unreachable/NotReady状态。

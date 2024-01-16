@@ -65,3 +65,17 @@ X nodes didn't match Pod's node affinity 报错，一般是因为pod的调度策
 即Node Affinity是一种调度策略，用于将Pod调度到与其标签匹配的节点上。如果Pod的标签与节点的标签不匹配，则Pod将无法调度到该节点上，从而导致此错误。
 
 定位中可通过查看Pod的节点调度策略和节点网络是否存在异常。
+
+## 1.4 Pod Pending 总结
+
+Pod被创建后，需要调度到某一节点上才能运行，对于1个Pod，一个节点是可调度的，需要同时满足以下条件：
+
+1.满足Pod的资源需求
+
+2.无Pod污点，常见的Pod污点包括节点状态异常not ready，以及网络不可通unreachable等。
+
+3.节点上不存在与当前Pod反亲和性的Pod。
+
+4.节点满足Pod模板中定义的、强制性的节点亲和性。
+
+在定位时，执行 kubectl describe pod -n ${NAMESPACE} ${POD_NAME} | grep FailedScheduling 命令，检查返回结果中的失败提示信息。对照1.1-1.3中的相关描述进行定位。

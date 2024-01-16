@@ -60,4 +60,8 @@ X nodes didn't match Pod's node selector 报错，一般是因为节点数量不
 
 ### 1.3.2 X nodes didn't match Pod's node affinity
 
-X nodes didn't match Pod's node affinity 报错，一般是因为
+X nodes didn't match Pod's node affinity 报错，一般是因为pod的调度策略与节点亲和性不匹配导致的。
+
+即Node Affinity是一种调度策略，用于将Pod调度到与其标签匹配的节点上。如果Pod的标签与节点的标签不匹配，则Pod将无法调度到该节点上，从而导致此错误。
+
+定位中可通过查看Pod的节点调度策略和节点网络是否存在异常。

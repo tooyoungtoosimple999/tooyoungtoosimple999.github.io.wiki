@@ -12,15 +12,53 @@ gdb通过系统调用ptrace()来观察和控制另一个程序(被追踪者)的�
 
 一般是设置好so加载路径后，逐步跟踪程序运行到问题点。
 
+先启动gdb，然后用gdb启动进程，一般自测demo问题都可以用这类方式调测。
+
 2.调试core文件
 
 可以直接看到core文件产生时的信息，如使用bt查看调用栈，以及寄存器现场信息。
+
+现网、实验室等环境上，难以attach进程来调试，通过gdb core文件的方式反推代码问题。
+
+如使用bt查看调用栈，以及寄存器现场信息等。
 
 3.调试已在运行的文件(通过pid) #gdb [program] [pid]
 
 当程序已经在运行时，使用gdb的attach功能调试目标进程。
 
+gdb [program] [pid] 会自动识别第二个参数为pid(若为十进制数字)。
+
+运行gdb后，在gdb中使用指令(gdb) attach [pid]，该方式最常见。
+
+如果使用源文件调试，可以直接#gdb -p [pid]来指定pid进入attach状态。
+
 ## 1.3 gdb通用命令介绍
+
+断点命令 break(b)
+
+删除断点命令 delete <break_point>，缩写d
+
+查看堆栈命令 backtrace，缩写bt
+
+查看所有线程堆栈 thread apply all bt
+
+查看变量命令p，p <para_name> 变量名
+
+查看所有局部变量 info local
+
+转到线程命令 thread <thread_number>
+
+转到帧命令 frame <frame_number>
+
+执行下一步命令 next(n)
+
+继续运行直到达到下一个断点命令 continue(c)
+
+进入子函数命令 step(s)
+
+结束子函数返回到调用函数命令 finish(f)
+
+结束循环命令 until(u)
 
 # 2.gdb跟踪调试
 

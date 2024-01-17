@@ -60,6 +60,18 @@ gdb [program] [pid] 会自动识别第二个参数为pid(若为十进制数字)�
 
 结束循环命令 until(u)
 
+查看内存地址 examine(x) : x/<n/f/u> <addr> 其中x/代表执行examine命令，n、f、u是命令执行参数(格式化参数)。
+
+查看数据 print ：print /f exp exp是表达式，/f指定打印时的格式。
+
+信号 signals ：x/<n/f/u><addr>    info signals打印信号种类表及GDB对他们相应的处理。    handle signal keyword改变GDB对signal信号的处理。    stop/nostop    print/noprint    pass/nopass
+
+watch内存：    watch expr：GDB在expr被程序写及其值改变时停止。    rwatch expr：GDB在expr被程序读时停止。    awatch expr：GDB在expr被程序读和写时停止。    例如可使用 watch*(int*)addr命令，检查内存地址是否有变化。
+
+info register：查看寄存器    ir查看当前栈的所有寄存器信息
+
+
+
 # 2.gdb跟踪调试
 
 ## 2.1 gdb简单跟踪调试

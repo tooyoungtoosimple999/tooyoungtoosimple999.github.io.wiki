@@ -32,23 +32,23 @@ gdb [program] [pid] 会自动识别第二个参数为pid(若为十进制数字)�
 
 如果使用源文件调试，可以直接#gdb -p [pid]来指定pid进入attach状态。
 
-## 1.3 gdb通用命令介绍
+## 1.3 gdb常见通用命令介绍
 
-断点命令 break(b)
+断点命令 break(b)。打上断点之后使得函数单步执行。
 
 删除断点命令 delete <break_point>，缩写d
 
-查看堆栈命令 backtrace，缩写bt
+查看堆栈命令 backtrace，缩写bt（打印最内层：bt n，最外n层： bt -n）。可以用于检查函数调用逻辑，检查代码执行逻辑是否异常。
 
-查看所有线程堆栈 thread apply all bt
+查看所有线程堆栈 thread apply all bt。常用于检查死锁问题。
 
 查看变量命令p，p <para_name> 变量名
 
 查看所有局部变量 info local
 
-转到线程命令 thread <thread_number>
+转到线程命令 thread <thread_number>。用于转到进程中某一线程，之后可继续查看此线程的寄存器、堆栈等信息。
 
-转到帧命令 frame <frame_number>
+转到帧命令 frame <frame_number>。frame可理解为调用栈的层，通过frame命令可转到调用栈具体某一层。
 
 执行下一步命令 next(n)
 

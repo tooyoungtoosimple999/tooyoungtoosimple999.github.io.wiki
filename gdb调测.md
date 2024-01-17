@@ -34,6 +34,8 @@ gdb [program] [pid] 会自动识别第二个参数为pid(若为十进制数字)�
 
 ## 1.3 gdb常见通用命令介绍
 
+### 1.3.1 常见gdb命令
+
 断点命令 break(b)。打上断点之后使得函数单步执行。
 
 删除断点命令 delete <break_point>，缩写d
@@ -70,7 +72,13 @@ watch内存：    watch expr：GDB在expr被程序写及其值改变时停止。
 
 info register：查看寄存器    ir查看当前栈的所有寄存器信息
 
+1.3.2 gdb不阻塞进程运行
 
+一般业务进程都会有心跳机制，使用gdb调试时一般需要先关闭心跳功能，避免长时间断住进程而导致复位。
+
+可以通过形如 gdb -batch -ex "command" -p pid 命令不阻塞进程运行。
+
+也可使用GDB的command命令，自定义操作，该使用用在问题复现场景较多。
 
 # 2.gdb跟踪调试
 

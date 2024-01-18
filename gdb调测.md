@@ -110,6 +110,20 @@ info register：查看寄存器    ir查看当前栈的所有寄存器信息
 
 ## 2.2 gdb多线程调试跟踪
 
+GDB常用的多线程调试命令如下：
+
+info thread : 显示所有thread线程(*号代表gdb的当前线程)
+
+thread thread_num ：gdb现场切换到对应thread
+
+thread apply ID1 ID2 command : 让所有被调试线程执行GDB命令command
+
+b xxxx thread thread_num : 只给thread_num这个线程的xxxx函数打断点。
+
+set scheduler-locking off|on|step : off不锁定任何线程，即所有线程都执行，是默认值。on只有当前被调试程序会执行。step当用"step"命令调试线程时，其它线程不会执行，但是用其它命令(如"next")调试线程时，其它线程也许会执行。
+
+thread apply all bt : 查看所有线程调用栈(常用)。
+
 ## 2.3 gdb打印调用栈技巧
 
 # 3.gdb内存监控

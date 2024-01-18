@@ -157,7 +157,20 @@ gdb watch功能，在开发代码自验证过程中是用的比较多，此阶�
 
 ## 3.2 mprotect接口进行内存监控
 
+该方式使用场景一般为，申请一大块内存(大于4K)，该内存数据不修改或很少修改。例如有一些配置数据，升级或命令下发的时候才会改写，若发现这块数据被踩且地址不确定，可以使用该方式将整个范围保护起来(写完保护起来，需要写的时候再去保护)。
+
+函数 int mprotect(void *addr, size_t len, int prot); addr需要页对齐，len需要为页大小的倍数，prot的取值：PROT_NONE=0代表不能访问，PROT_READ=1代表可读，PROT_WRITE=2代表可写，PROT_EXEC=4代表可执行。
+
 ## 3.3 使用perf_event数据断点进行内存监控
+
+perf_event是内核对用户态提供软硬件性能数据的一个统一的接口，用户提供过perf_event的句柄操作能获取到各式各样的性能数据。
+
+用户态接口：int perf_event_open(struct perf_event_attr *attr, pid_t pid, int cpu, int group_fd, unsigned long flags);
+
+用于打开特定的perf事件，参数attr指定事件类型及参数，参数pid指定被监控的进程或者cgroup，参数cpu指定cpu id，参数group_fd指定perf事件组，参数flags可以在linux下man perf_event_open，看到具体说明。
+
+从linux 2.6.33之后提供了PERF_TYPE_BREAKPOINT硬件断点功能。断点类型可设置：
+BREAKPOINT_EMPTY 无断点，BREAKPOINT_R 读被计数，BREAKPOINT_W 写被计数，BREAKPOINT_RW 读写被计数，BREAKPOINT_X 执行被计数。
 
 # 4.gdb异常问题定位
 

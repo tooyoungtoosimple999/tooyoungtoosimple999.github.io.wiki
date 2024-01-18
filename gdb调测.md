@@ -126,6 +126,15 @@ thread apply all bt : 查看所有线程调用栈(常用)。
 
 ## 2.3 gdb打印调用栈技巧
 
+GDB多线程调试-打印所有线程调用栈进阶 ： 可以使用thread apply all bt命令，但有一些产品进程不适用这个命令：
+eg
+1.attach到进程上，打印全量调用栈时间过长，导致进程复位；2.如单板环境解析core文件，经常打一半时就断了，需要切换到线程上手动一个个打。
+
+对1，只获取指定任务的调用栈：使用 find /proc/pid/task/ -name "sched" | xargs grep threads 获得对应任务tid。
+使用 gdb -batch -ex "bt" -p 82087 获取对应线程调用栈。知道 thread id 时也可以使用以下方式：gdb -batch -ex "thread2" -ex "bt" -p pid。
+
+对2，可以依次打印所有任务调用栈：使用 gdb -c /var/core/core_taskid a.out    (gdb) info thread 命令来查看线程，在gdb中define循环打印线程调用栈命令。
+
 # 3.gdb内存监控
 
 ## 3.1 gdb watch断点功能进行内存监控

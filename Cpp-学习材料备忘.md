@@ -16,7 +16,8 @@ https://www.bilibili.com/video/BV1FF411h7Ri/?spm_id_from=333.337.search-card.all
 
 5. C And C++ Users Group
 
-6. cppreference.com  中文地址 https://zh.[cppreference.com](https://zh.cppreference.com
+6. cppreference.com  中文地址 [https://zh.[cppreference.com](https://zh.cppreference.com
+](https://github.com/tooyoungtoosimple999/cpp_interview/blob/main/C%2B%2B.md)
 
 # 其它总结资料
 
